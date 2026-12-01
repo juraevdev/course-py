@@ -1,8 +1,8 @@
-# Python kursi: 1–12-mavzular uchun qo'shimcha materiallar
+# Python kursi: 1–13-mavzular uchun qo'shimcha materiallar
 
 ## Cursor uchun ko'rsatma
 
-Quyida o'quvchilar uchun 12 ta mavzuning qo'shimcha materiallari bor. Har bir mavzu bir xil tuzilishga ega:
+Quyida o'quvchilar uchun 13 ta mavzuning qo'shimcha materiallari bor. Har bir mavzu bir xil tuzilishga ega:
 
 1. **Qisqacha mazmun**: mavzu kartasi uchun 1–2 gap
 2. **Qo'shimcha tushuntirish**: asosiy matn
@@ -2326,7 +2326,252 @@ Noto'g'ri
 
 ---
 
-# Qo'shimcha: umumiy takrorlash topshiriqlari (1–12-mavzular)
+# 13-mavzu: def (funksiyalar)
+
+`slug: def-funksiyalar`
+
+## Qisqacha mazmun
+Takrorlanadigan kodni `def` bilan funksiyaga ajratishni o'rganamiz: parametrlar, `return`, chaqirish va oddiy misollar.
+
+## Qo'shimcha tushuntirish
+
+**Nima uchun funksiya kerak?**
+Bir xil kodni bir necha joyda yozish o'rniga uni **bir marta** yozib, kerak joyda **chaqiramiz**. Masalan, salomlashish, yig'indi hisoblash, bahoni tekshirish — bular funksiya bo'lishi mumkin.
+
+**Eng oddiy funksiya**
+```python
+def salom():
+    print("Salom!")
+
+salom()   # chaqirish
+salom()
+```
+`def` — funksiya e'lon qilish. Nomdan keyin `()` va `:`. Ichidagi kod **indent** bilan yoziladi. Funksiya o'zi ishlamaydi — uni `nom()` bilan chaqirish kerak.
+
+**Parametrlar (kirish qiymatlari)**
+```python
+def salomlash(ism):
+    print(f"Salom, {ism}!")
+
+salomlash("Ali")
+salomlash("Dilnoza")
+```
+`ism` — parametr. Chaqirganda berilgan qiymat (`"Ali"`) **argument** deyiladi.
+
+**Bir nechta parametr**
+```python
+def yigindi(a, b):
+    print(a + b)
+
+yigindi(3, 5)   # 8
+```
+
+**return: natijani qaytarish**
+`print` faqat ekranga chiqaradi. `return` qiymatni **qaytaradi** — uni o'zgaruvchiga saqlash yoki boshqa joyda ishlatish mumkin:
+```python
+def yigindi(a, b):
+    return a + b
+
+natija = yigindi(3, 5)
+print(natija)        # 8
+print(yigindi(10, 2) * 2)  # 24
+```
+`return` dan keyin funksiya to'xtaydi.
+
+**Default (standart) qiymat**
+```python
+def salomlash(ism="mehmon"):
+    print(f"Salom, {ism}!")
+
+salomlash()         # Salom, mehmon!
+salomlash("Ali")    # Salom, Ali!
+```
+
+**Funksiya ichida if / for**
+```python
+def juftmi(n):
+    if n % 2 == 0:
+        return "Juft"
+    else:
+        return "Toq"
+
+print(juftmi(8))
+```
+
+```python
+def royxat_yigindisi(sonlar):
+    s = 0
+    for x in sonlar:
+        s = s + x
+    return s
+
+print(royxat_yigindisi([1, 2, 3]))  # 6
+```
+
+**Nomlash**
+Funksiya nomi ham o'zgaruvchi kabi: `snake_case`, ma'noli (`hisobla_yosh`, `tekshir_parol`). Python ning maxsus so'zlari (`print`, `if`, `def`) nom bo'la olmaydi.
+
+**Eslatma:** bu mavzuda asosiy e'tibor `def`, parametr, `return` va chaqirishga. `*args`, `**kwargs`, lambda keyingi darajada.
+
+## Asosiy tushunchalar
+- **`def`**: funksiya e'lon qilish
+- **Funksiya**: qayta ishlatiladigan kod bloki
+- **Parametr**: funksiya qavsida e'lon qilingan o'zgaruvchi
+- **Argument**: chaqirishda berilgan qiymat
+- **`return`**: natijani qaytaradi va funksiyani to'xtatadi
+- **Chaqirish (`nom()`)**: funksiyani ishga tushirish
+- **Default qiymat**: argument berilmasa ishlatiladigan qiymat
+
+## Kod namunalari
+
+```python
+# 1) Oddiy funksiya
+def xayr():
+    print("Xayr!")
+
+xayr()
+```
+
+```python
+# 2) parametr + return
+def kvadrat(n):
+    return n * n
+
+print(kvadrat(5))
+```
+
+```python
+# 3) input bilan
+def yosh_hisobla(tugilgan_yil, hozirgi_yil=2026):
+    return hozirgi_yil - tugilgan_yil
+
+yil = int(input())
+print(yosh_hisobla(yil))
+```
+
+```python
+# 4) for + funksiya
+def eng_katta(sonlar):
+    m = sonlar[0]
+    for x in sonlar:
+        if x > m:
+            m = x
+    return m
+
+print(eng_katta([3, 9, 2, 7]))
+```
+
+## Tez-tez uchraydigan xatolar
+- **Chaqirmaslik:** `def salom():` yozib, `salom()` ni unutish — hech narsa chiqmaydi.
+- **`:` ni unutish:** `def salom()` oxirida ikki nuqta kerak.
+- **Indent yo'q:** funksiya tanasi ichkariga surilmasa xato.
+- **`return` o'rniga faqat `print`:** keyin qiymatni ishlatib bo'lmaydi.
+- **Argument soni noto'g'ri:** `def f(a, b)` ni `f(1)` bilan chaqirish — `TypeError`.
+- **Funksiyani e'londan oldin chaqirish:** avval `def`, keyin chaqirish (odatda).
+
+## Resurslar
+- [W3Schools: Python Functions](https://www.w3schools.com/python/python_functions.asp): `def`, parametr, `return`
+- [Python docs: Defining Functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions): rasmiy qo'llanma
+- [Real Python: Defining Your Own Python Function](https://realpython.com/defining-your-own-python-function/): chuqurroq tushuntirish
+- [Programiz: Python Functions](https://www.programiz.com/python-programming/function): boshlang'ich misollar
+
+## Topshiriqlar
+
+### Topshiriq 13.1: Salom funksiyasi
+- **Turi:** kod
+- **Qiyinlik:** oson
+- **Shart:** `salom` nomli funksiya yozing. U hech narsa qabul qilmasin va ekranga `Salom, Python!` chiqarsin. Funksiyani bir marta chaqiring.
+- **Maslahat:** `def salom():` va ichida `print(...)`, oxirida `salom()`.
+- **Kutilgan natija:**
+```
+Salom, Python!
+```
+
+### Topshiriq 13.2: Ism bilan salomlash
+- **Turi:** kod
+- **Qiyinlik:** oson
+- **Shart:** `salomlash(ism)` funksiyasini yozing. U `Salom, [ism]!` chiqarsin. Foydalanuvchidan ism so'rab (`input`), funksiyaga bering.
+- **Maslahat:** `ism = input()` keyin `salomlash(ism)`.
+- **Kutilgan natija:** (`Ali` kiritilsa)
+```
+Salom, Ali!
+```
+
+### Topshiriq 13.3: Yig'indi funksiyasi
+- **Turi:** kod
+- **Qiyinlik:** oson
+- **Shart:** `yigindi(a, b)` funksiyasi ikki sonning yig'indisini **`return`** qilsin. Foydalanuvchidan ikkita butun son so'rang, funksiyani chaqirib natijani `print` qiling.
+- **Maslahat:** `return a + b`; `print(yigindi(x, y))`.
+- **Kutilgan natija:** (`3` va `7` kiritilsa)
+```
+10
+```
+
+### Topshiriq 13.4: Juft-toq funksiyasi
+- **Turi:** kod
+- **Qiyinlik:** o'rta
+- **Shart:** `tekshir(n)` funksiyasi son juft bo'lsa `"Juft"`, toq bo'lsa `"Toq"` qaytarsin (`return`). Foydalanuvchidan son so'rab, natijani chiqaring.
+- **Maslahat:** `n % 2 == 0` va `if/else` + `return`.
+- **Kutilgan natija:** (`8`) `Juft`; (`5`) `Toq`.
+
+### Topshiriq 13.5: Kvadratlar
+- **Turi:** kod
+- **Qiyinlik:** o'rta
+- **Shart:** `kvadrat(n)` funksiyasi `n * n` ni qaytarsin. Keyin `for` va `range(1, 6)` yordamida 1 dan 5 gacha har bir sonning kvadratini chiqaring (har biri alohida qator).
+- **Maslahat:** `for i in range(1, 6): print(kvadrat(i))`.
+- **Kutilgan natija:**
+```
+1
+4
+9
+16
+25
+```
+
+### Topshiriq 13.6: Ro'yxat yig'indisi
+- **Turi:** kod
+- **Qiyinlik:** o'rta
+- **Shart:** `yig(sonlar)` funksiyasi list ichidagi sonlar yig'indisini `return` qilsin. `sonlar = [4, 1, 7, 3]` uchun funksiyani chaqirib natijani chiqaring.
+- **Maslahat:** `for` bilan yig'ing yoki `sum(sonlar)` (agar bilasangiz); asosiysi `def` va `return`.
+- **Kutilgan natija:**
+```
+15
+```
+
+### Topshiriq 13.7: Xatoni top
+- **Turi:** xato qidirish
+- **Qiyinlik:** o'rta
+- **Shart:** Quyidagi kodda xatolar bor. Toping va tuzating (natija: `12`):
+```python
+def kopaytir(a, b)
+    return a * b
+print(kopaytir(3, 4)
+```
+- **Maslahat:** `:` va yopilmagan qavsni tekshiring.
+- **Kutilgan natija:**
+```python
+def kopaytir(a, b):
+    return a * b
+print(kopaytir(3, 4))
+```
+
+### Topshiriq 13.8: Mini loyiha: "Kalkulyator funksiyalari"
+- **Turi:** loyiha
+- **Qiyinlik:** qiyin
+- **Shart:** To'rtta funksiya yozing: `qoshing(a, b)`, `ayir(a, b)`, `kopaytir(a, b)`, `bol(a, b)` — har biri mos amal natijasini `return` qilsin. Foydalanuvchidan ikkita son (`float` bo'lishi mumkin) va amal belgisini (`+`, `-`, `*`, `/`) so'rang. Mos funksiyani chaqirib natijani chiqaring. Agar belgi noma'lum bo'lsa, `Noto'g'ri amal` chiqaring. Bo'lishda `b == 0` bo'lsa `Nolga bo'lib bo'lmaydi` chiqaring (funksiyani chaqirmang yoki ichida tekshiring).
+- **Maslahat:** `if amal == "+": ... elif ...`; avval `a` va `b` ni `float(input())` bilan oling.
+- **Kutilgan natija:** (`10`, `2`, `*` kiritilsa)
+```
+20.0
+```
+(`/` va `b=0` bo'lsa)
+```
+Nolga bo'lib bo'lmaydi
+```
+
+---
+
+# Qo'shimcha: umumiy takrorlash topshiriqlari (1–13-mavzular)
 
 `slug: umumiy-takrorlash`
 
@@ -2335,8 +2580,8 @@ Bu bo'lim alohida sahifa bo'lib, barcha mavzular bo'yicha bilimni mustahkamlaydi
 ### Takrorlash 1: Mavzularni bog'la
 - **Turi:** nazariy
 - **Qiyinlik:** o'rta
-- **Shart:** Quyidagi tushunchalarni mos mavzuga joylang: algoritm, API, interpretator, f-string, bool, request/response, `type()`, `input()`, snake_case, ma'lumotlar bazasi, `if/elif/else`, `and/or/not`, `list`, `append`, indeks, `tuple`, immutable, unpacking, `set`, `add`, `discard`, noyoblik, `dict`, kalit, `get`, `for`, `while`, `range`, `break`, `continue`.
-- **Kutilgan natija:** Har bir tushuncha tegishli mavzu (1–12) ostida joylashgan; javob jadvali berilmagan.
+- **Shart:** Quyidagi tushunchalarni mos mavzuga joylang: algoritm, API, interpretator, f-string, bool, request/response, `type()`, `input()`, snake_case, ma'lumotlar bazasi, `if/elif/else`, `and/or/not`, `list`, `append`, indeks, `tuple`, immutable, unpacking, `set`, `add`, `discard`, noyoblik, `dict`, kalit, `get`, `for`, `while`, `range`, `break`, `continue`, `def`, parametr, `return`, argument.
+- **Kutilgan natija:** Har bir tushuncha tegishli mavzu (1–13) ostida joylashgan; javob jadvali berilmagan.
 
 ### Takrorlash 2: Yagona dastur
 - **Turi:** loyiha
